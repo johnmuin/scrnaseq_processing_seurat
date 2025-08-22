@@ -18,7 +18,7 @@ rule metadata_plots:
                                 }),
         metadata_stats = directory(os.path.join(result_path,'{split}','{step}','stats')),
     params:
-        utils_path = workflow.source_path("../scripts/utils.R"),
+        utils_path = os.path.join(workflow.basedir, "scripts/utils.R"),
     resources:
         mem_mb=config.get("mem", "16000"),
     threads: config.get("threads", 1)
@@ -50,7 +50,7 @@ rule seurat_plots:
             }),
     params:
         vis_gene_lists = config["vis_gene_lists"],
-        utils_path = workflow.source_path("../scripts/utils.R"),
+        utils_path = os.path.join(workflow.basedir, "scripts/utils.R"),
     resources:
         mem_mb=config.get("mem", "16000"),
     threads: config.get("threads", 1)

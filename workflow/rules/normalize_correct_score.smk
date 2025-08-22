@@ -36,7 +36,7 @@ rule normalize:
         ab_flag = config["modality_flags"]['Antibody_Capture'],
         crispr_flag = config["modality_flags"]['CRISPR_Guide_Capture'],
         custom_flag = config["modality_flags"]['Custom'],
-        utils_path = workflow.source_path("../scripts/utils.R"),
+        utils_path = os.path.join(workflow.basedir, "scripts/utils.R"),
     script:
         "../scripts/sctransform_cellScore.R"
         
@@ -80,6 +80,6 @@ rule correct:
         ab_flag = config["modality_flags"]['Antibody_Capture'],
         crispr_flag = config["modality_flags"]['CRISPR_Guide_Capture'],
         custom_flag = config["modality_flags"]['Custom'],
-        utils_path = workflow.source_path("../scripts/utils.R"),
+        utils_path = os.path.join(workflow.basedir, "scripts/utils.R"),
     script:
         "../scripts/sctransform_cellScore.R"
